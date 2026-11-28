@@ -31,12 +31,15 @@ vim.keymap.set("n", "<leader>e", ":Ex<CR>",
 	{ desc = "Open default file explorer" }, opts)
 
 -- Buffer Management
-vim.keymap.set("n", "<leader>j", ":bprevious<CR>",
+vim.keymap.set("n", "<leader>j", ":bprevious<CR>zz",
 	{ desc = "Switch to previous buffer" }, opts)
 
-vim.keymap.set("n", "<leader>k", ":bnext<CR>",
+vim.keymap.set("n", "<leader>k", ":bnext<CR>zz",
 	{ desc = "Switch to next buffer" }, opts)
 
+-- Save
+vim.keymap.set("n", "<C-s>", ":w<CR>",
+	{ desc = "Write current buffer" }, opts)
 -- Window navigation
 vim.keymap.set("n", "<C-h>", "<C-w>h",
 	{ desc = "Move to left window" }, opts)

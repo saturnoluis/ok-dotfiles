@@ -31,5 +31,14 @@ return {
             "<cmd>Telescope oldfiles<CR>",
             desc = "Find old files",
         },
+        {
+            "<leader>b",
+            function()
+                require("telescope.builtin").buffers(
+                    require("telescope.themes").get_dropdown({ previewer = false })
+                )
+            end,
+            desc = "Switch buffer",
+        },
     },
 }
