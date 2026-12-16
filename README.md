@@ -78,6 +78,7 @@ export PATH="$PATH:/opt/nvim-linux-arm64/bin"
 
 The repository's zsh configuration already adds the x86_64 Neovim directory to
 `PATH`. ARM64 users should add the ARM64 `PATH` entry above to `~/.zshrc`.
+
 Install [oh-my-zsh](https://ohmyz.sh/) separately before starting a shell with
 this configuration.
 
