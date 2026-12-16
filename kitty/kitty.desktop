@@ -3,7 +3,7 @@
 [Desktop Entry]
 Name=Kitty Terminal
 Comment=Powerful, customizable, and fast terminal emulator.
-Exec=/home/luis/.local/kitty.app/bin/kitty
+Exec=kitty
 Icon=kitty
 Terminal=false
 Type=Application
