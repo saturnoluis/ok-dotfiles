@@ -112,6 +112,22 @@ Then finish setup in each tool:
 - [tmux cheatsheet](tmux/README.md#cheatsheet)
 - [Neovim keybindings](nvim/README.md#keybindings)
 
+## Commonly Used Tools
+
+These are part of my broader terminal workflow but are not required to use the
+configurations in this repository:
+
+| Area                  | Tools                                  |
+| --------------------- | -------------------------------------- |
+| Version control        | `git`                                  |
+| Editors and terminals  | `nvim`, `tmux`                         |
+| JavaScript development | `npm`, `deno`                          |
+| AI and development     | `opencode`                             |
+| Search and shell       | `fzf`, `ripgrep`, `grep`, `curl`       |
+| Containers and apps    | `podman`, `flatpak`                    |
+| Remote access          | `ssh`, `rsync`                         |
+| File navigation        | `bat`, `ranger`, `yazi`                |
+
 ## License
 
 [MIT](LICENSE)
