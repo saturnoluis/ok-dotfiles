@@ -71,8 +71,9 @@ Then finish setup in each tool:
 
 ## Keymaps
 
+- [kitty keybindings](kitty/README.md#keybindings)
 - [tmux cheatsheet](tmux/README.md#cheatsheet)
-- Neovim keymaps live in `nvim/lua/config/keymaps.lua`
+- [Neovim keybindings](nvim/README.md#keybindings)
 
 ## License
 
