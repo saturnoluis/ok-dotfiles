@@ -30,14 +30,25 @@ render incorrectly.
 
 ## Install
 
-On Fedora:
+Install the latest kitty release from the official upstream installer:
+
+```bash
+curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+```
+
+On Linux, the installer places kitty in `~/.local/kitty.app`. This repository's
+zsh configuration adds its `bin` directory to `PATH`. For desktop launchers,
+follow kitty's [desktop integration instructions](https://sw.kovidgoyal.net/kitty/binary/#desktop-integration-on-linux).
+
+The config lives at `~/.config/kitty/kitty.conf`. This repo is symlinked there
+by `install.sh` (see the root `README.md`).
+
+As an alternative, kitty can be installed from a distribution package. For
+example, on Fedora:
 
 ```bash
 sudo dnf install kitty
 ```
-
-The config lives at `~/.config/kitty/kitty.conf`. This repo is symlinked there
-by `install.sh` (see the root `README.md`).
 
 ## Theme
 

@@ -33,31 +33,68 @@ zsh config lives at `~/.zshrc` and is linked the same way.
 The configs expect the following to be installed. The `install.sh` script
 only creates symlinks and bootstraps TPM; it does not install these.
 
-| Tool       | Notes                                  |
-| ---------- | -------------------------------------- |
-| kitty      | Terminal emulator                      |
-| tmux       | Version 3.1+ (reads `~/.config/tmux`)  |
-| Neovim     | Version 0.9+ (Lazy.nvim requirement)   |
-| zsh        | With [oh-my-zsh](https://ohmyz.sh/)    |
-| fzf        | Fuzzy finder used in the shell         |
-| nvm        | Node version manager (optional)        |
-| git        | Required for TPM and Lazy.nvim          |
+| Tool       | Notes                                                            |
+| ---------- | ---------------------------------------------------------------- |
+| kitty      | Official upstream installer (see below)                         |
+| tmux       | Version 3.2+ (reads `~/.config/tmux`)                            |
+| Neovim     | Official archive; version 0.9+ is required by this config      |
+| zsh        | With [oh-my-zsh](https://ohmyz.sh/)                              |
+| fzf        | Fuzzy finder used in the shell                                   |
+| git        | Required for TPM and lazy.nvim                                   |
+| ripgrep    | Required for Telescope `live_grep`                               |
+| fd         | Optional, used by Telescope `find_files`                         |
+| C compiler | Required to compile Treesitter parsers                           |
+| nvm        | Node version manager (optional)                                  |
 
-Example (Fedora):
+Install the distribution-provided prerequisites on Fedora:
 
 ```bash
-sudo dnf install kitty tmux neovim zsh fzf git
+sudo dnf install tmux zsh fzf git ripgrep fd-find gcc make curl
 ```
+
+Install kitty from the official source:
+
+```bash
+curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+```
+
+Install the latest stable Neovim release from the official archive. For Linux
+x86_64, run:
+
+```bash
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+sudo rm -rf /opt/nvim-linux-x86_64
+sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+```
+
+For Linux ARM64, use the ARM64 archive and matching installation directory:
+
+```bash
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-arm64.tar.gz
+sudo rm -rf /opt/nvim-linux-arm64
+sudo tar -C /opt -xzf nvim-linux-arm64.tar.gz
+export PATH="$PATH:/opt/nvim-linux-arm64/bin"
+```
+
+The repository's zsh configuration already adds the x86_64 Neovim directory to
+`PATH`. ARM64 users should add the ARM64 `PATH` entry above to `~/.zshrc`.
+Install [oh-my-zsh](https://ohmyz.sh/) separately before starting a shell with
+this configuration.
 
 ## Install
 
-Clone the repo and run the installer:
+Clone the repo and run the installer after installing the prerequisites:
 
 ```bash
 git clone https://github.com/saturnoluis/ok-dotfiles.git ~/Repos/ok-dotfiles
 cd ~/Repos/ok-dotfiles
 ./install.sh
 ```
+
+Before running the installer, back up or remove any existing regular files or
+directories at `~/.config/kitty`, `~/.config/nvim`, `~/.config/tmux`, and
+`~/.zshrc`. The installer replaces existing symlinks but does not migrate
+existing configuration files.
 
 Then finish setup in each tool:
 
@@ -67,7 +104,7 @@ Then finish setup in each tool:
 
 > Note: `~/.zshrc` and `~/.config/{kitty,nvim,tmux}` must not already exist as
 > regular directories, otherwise the symlinks will be nested inside them. The
-> installer uses `ln -sfn`, which will replace an existing symlink safely.
+> installer uses `ln -sfn`, which replaces an existing symlink safely.
 
 ## Keymaps
 

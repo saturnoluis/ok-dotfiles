@@ -25,8 +25,11 @@ sudo pacman -S tmux
 
 ## Use the config file from this repository
 
-The config lives at `~/.config/tmux/tmux.conf`, which tmux 3.1+ reads
-automatically. The simplest way to use it is to symlink this folder there:
+The config lives at `~/.config/tmux/tmux.conf`, which tmux 3.2+ reads
+automatically. The repository's `install.sh` creates this symlink together with
+the kitty, Neovim, and zsh links.
+
+Use the following command only when installing tmux's configuration separately:
 
 ```bash
 ln -s ~/<path_to_repo>/ok-dotfiles/tmux ~/.config/tmux
@@ -58,4 +61,3 @@ Install the plugins with `prefix I` (Ctrl-b I).
 | Ctrl-b y       | Copy selection (copy mode)          |
 | Ctrl-b I       | Install tmux plugins                |
 | Alt-1..9       | Switch to window 1..9               |
-

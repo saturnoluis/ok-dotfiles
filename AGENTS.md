@@ -11,6 +11,11 @@ MIT-licensed and intended to be public.
 To build a mental model, start with `README.md`, then `install.sh`, then the
 per-tool READMEs in `kitty/`, `tmux/`, `nvim/`, and `zsh/`.
 
+Documentation should keep the installation policy consistent: kitty should be
+documented using its official installer, Neovim using its official pre-built
+archive, and tmux plus shell dependencies using distribution packages where
+available.
+
 ## How the config is applied
 
 Each top-level directory maps to a `~/.config` entry via a symlink:
@@ -31,6 +36,8 @@ top-level directory must match the `~/.config` name of the tool it configures.
 
 Plan, then develop, then test, and only then ask for permission to commit.
 Do not commit, amend, or push unless the user explicitly asks.
+Do not run tmux commands that kill a server or terminate existing tmux
+sessions. Use a uniquely named tmux socket for verification when needed.
 
 ## Structure rules
 
@@ -62,6 +69,10 @@ bullets or other visual aids), wrapped at 80 characters.
 ```bash
 bash -n install.sh
 zsh -n zsh/.zshrc
-tmux -f tmux/tmux.conf new-session -d \; kill-server
+tmux -L ok-dotfiles-check -f tmux/tmux.conf start-server
 nvim --headless -u nvim/init.lua '+q'   # bootstraps lazy.nvim on first run
 ```
+
+The Neovim verification command may clone lazy.nvim and plugins into Neovim's
+data directory. It does not modify the repository, but it does require network
+access on a fresh machine.

@@ -40,6 +40,35 @@ nvim/
 
 ## Install
 
+Install the latest stable Neovim release from the official pre-built archive.
+For Linux x86_64, run:
+
+```bash
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+sudo rm -rf /opt/nvim-linux-x86_64
+sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+```
+
+For Linux ARM64, use the ARM64 archive and matching installation directory:
+
+```bash
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-arm64.tar.gz
+sudo rm -rf /opt/nvim-linux-arm64
+sudo tar -C /opt -xzf nvim-linux-arm64.tar.gz
+export PATH="$PATH:/opt/nvim-linux-arm64/bin"
+```
+
+Add the install directory to `PATH`:
+
+```bash
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+```
+
+This repository's zsh configuration already contains that `PATH` entry. See
+the [official Neovim installation instructions](https://neovim.io/doc/install/)
+for other platforms and architectures. ARM64 users should add
+`/opt/nvim-linux-arm64/bin` to `PATH` in place of the x86_64 path above.
+
 The config is symlinked to `~/.config/nvim` by `install.sh` (see the root
 `README.md`). Then open Neovim and sync plugins:
 
