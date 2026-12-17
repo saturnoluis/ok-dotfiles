@@ -77,7 +77,9 @@ The config is symlinked to `~/.config/nvim` by `install.sh` (see the root
 ```
 
 `lazy-lock.json` pins exact plugin versions, so a fresh machine reproduces the
-same environment.
+same environment. To upgrade Neovim itself, re-run the archive install above,
+or run `./update.sh` at the repo root, which also restores plugins to the
+versions pinned in `lazy-lock.json`.
 
 ## Plugins
 

@@ -99,6 +99,9 @@ existing configuration files.
 
 Then finish setup in each tool:
 
+- **kitty** — the installer also writes a kitty desktop entry into
+  `~/.local/share/applications/` for GNOME's app grid (see the
+  [kitty README](kitty/README.md#desktop-entry)).
 - **tmux** — press `prefix I` (Ctrl-b I) to install the plugins.
 - **Neovim** — run `:Lazy sync` to install the plugins.
 - **zsh** — restart your shell or `source ~/.zshrc`.
@@ -106,6 +109,24 @@ Then finish setup in each tool:
 > Note: `~/.zshrc` and `~/.config/{kitty,nvim,tmux}` must not already exist as
 > regular directories, otherwise the symlinks will be nested inside them. The
 > installer uses `ln -sfn`, which replaces an existing symlink safely.
+
+## Update
+
+Run the updater to refresh the tools this repo configures:
+
+```bash
+./update.sh
+```
+
+Each step asks before doing anything, so you can skip what you don't want
+touched: kitty via the official installer, Neovim via the official archive
+(uses `sudo` to replace `/opt/nvim-linux-x86_64`), tmux plugins via
+`git pull --ff-only`, and Neovim plugins via a lazy.nvim restore that resets
+them to the versions pinned in `nvim/lazy-lock.json`. The updater never floats
+Neovim plugin versions; to upgrade plugins deliberately, run `:Lazy update`
+inside Neovim and commit the new `nvim/lazy-lock.json`. Distribution-managed
+packages (tmux, zsh, fzf, ripgrep, and so on) are updated with your package
+manager, not this script.
 
 ## Keymaps
 
