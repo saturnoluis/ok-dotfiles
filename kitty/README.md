@@ -25,8 +25,6 @@ render incorrectly.
 | `kitty.conf`       | Main config (fonts, keymaps, layout) |
 | `theme.dark.conf`  | Dark color scheme (default)          |
 | `theme.light.conf` | Light color scheme                   |
-| `icons/`           | Icon set for the desktop entry       |
-| `kitty.desktop`    | Optional `.desktop` file             |
 
 ## Install
 
@@ -37,8 +35,13 @@ curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
 ```
 
 On Linux, the installer places kitty in `~/.local/kitty.app`. This repository's
-zsh configuration adds its `bin` directory to `PATH`. For desktop launchers,
-follow kitty's [desktop integration instructions](https://sw.kovidgoyal.net/kitty/binary/#desktop-integration-on-linux).
+zsh configuration adds its `bin` directory to `PATH`. Desktop environments such
+as GNOME don't read that path or have the kitty icon theme, so `install.sh`
+installs a desktop entry into `~/.local/share/applications/` with absolute
+`Exec=` and `Icon=` paths (see kitty's [desktop integration
+instructions](https://sw.kovidgoyal.net/kitty/binary/#desktop-integration-on-linux)).
+To upgrade kitty, re-run the installer, or run `./update.sh` at the repo root,
+which does the same.
 
 The config lives at `~/.config/kitty/kitty.conf`. This repo is symlinked there
 by `install.sh` (see the root `README.md`).
@@ -72,11 +75,10 @@ to `include ./theme.light.conf`.
 
 ## Desktop entry
 
-`kitty.desktop` is provided for desktop environments that need an application
-launcher entry. Copy it to `~/.local/share/applications/` if needed:
-
-```bash
-cp kitty.desktop ~/.local/share/applications/
-```
-
-Adjust `Exec=` and `Icon=` to match your installation if necessary.
+When kitty is installed from the official installer, `install.sh` copies the
+upstream `kitty.desktop` and `kitty-open.desktop` from
+`~/.local/kitty.app/share/applications/` into `~/.local/share/applications/`
+and rewrites `Exec=` and `Icon=` to absolute paths, since the GNOME session
+neither resolves `kitty` on `PATH` nor ships the icon. The desktop files are
+generated state, like the TPM and lazy.nvim plugin directories, and are not
+tracked in this repository.
