@@ -30,6 +30,35 @@ link "$DOTFILES/nvim"  "$CONFIG_DIR/nvim"
 link "$DOTFILES/tmux"  "$CONFIG_DIR/tmux"
 link "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"
 
+# Desktop integration: the official kitty installer ships a desktop entry and
+# icon, but they reference "kitty" by name, which the GNOME session PATH and
+# icon theme do not know about. Install patched copies pointing at the real
+# paths. Skipped when kitty was installed from a distro package, which already
+# installs a working entry system-wide.
+KITTY_BIN="$HOME/.local/kitty.app/bin/kitty"
+KITTY_APPS="$HOME/.local/kitty.app/share/applications"
+KITTY_ICON="$HOME/.local/kitty.app/share/icons/hicolor/256x256/apps/kitty.png"
+LOCAL_APPS="$HOME/.local/share/applications"
+
+if [ -x "$KITTY_BIN" ] && [ -f "$KITTY_APPS/kitty.desktop" ]; then
+  mkdir -p "$LOCAL_APPS"
+  for entry in kitty.desktop kitty-open.desktop; do
+    if [ -f "$KITTY_APPS/$entry" ]; then
+      # Remove first so a stale symlink to a repo file can't be written through.
+      rm -f "$LOCAL_APPS/$entry"
+      sed -e "s|Exec=kitty|Exec=$KITTY_BIN|g" \
+          -e "s|Icon=kitty|Icon=$KITTY_ICON|g" \
+          "$KITTY_APPS/$entry" > "$LOCAL_APPS/$entry"
+      info "installed $LOCAL_APPS/$entry"
+    fi
+  done
+  if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "$LOCAL_APPS"
+  fi
+else
+  info "no official-installer kitty in ~/.local/kitty.app; skipping desktop entry"
+fi
+
 # Bootstrap TPM (Tmux Plugin Manager) if not already present.
 if [ ! -d "$TPM_DIR" ]; then
   info "cloning TPM into $TPM_DIR"
