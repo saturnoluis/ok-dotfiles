@@ -31,7 +31,8 @@ zsh config lives at `~/.zshrc` and is linked the same way.
 ## Prerequisites
 
 The configs expect the following to be installed. The `install.sh` script
-only creates symlinks and bootstraps TPM; it does not install these.
+creates symlinks, bootstraps TPM, and installs opencode; it does not install
+the other tools.
 
 | Tool       | Notes                                                            |
 | ---------- | ---------------------------------------------------------------- |
@@ -79,6 +80,12 @@ export PATH="$PATH:/opt/nvim-linux-arm64/bin"
 The repository's zsh configuration already adds the x86_64 Neovim directory to
 `PATH`. ARM64 users should add the ARM64 `PATH` entry above to `~/.zshrc`.
 
+Install opencode from the official installer:
+
+```bash
+curl -fsSL https://opencode.ai/v2/install | bash
+```
+
 Install [oh-my-zsh](https://ohmyz.sh/) separately before starting a shell with
 this configuration.
 
@@ -105,6 +112,9 @@ Then finish setup in each tool:
 - **tmux** — press `prefix I` (Ctrl-b I) to install the plugins.
 - **Neovim** — run `:Lazy sync` to install the plugins.
 - **zsh** — restart your shell or `source ~/.zshrc`.
+- **opencode** — the installer installs it into `~/.opencode/bin`; update it
+  with `opencode upgrade` (OpenCode notifies by default rather than
+  auto-installing).
 
 > Note: `~/.zshrc` and `~/.config/{kitty,nvim,tmux}` must not already exist as
 > regular directories, otherwise the symlinks will be nested inside them. The
@@ -126,7 +136,8 @@ them to the versions pinned in `nvim/lazy-lock.json`. The updater never floats
 Neovim plugin versions; to upgrade plugins deliberately, run `:Lazy update`
 inside Neovim and commit the new `nvim/lazy-lock.json`. Distribution-managed
 packages (tmux, zsh, fzf, ripgrep, and so on) are updated with your package
-manager, not this script.
+manager, not this script. opencode updates itself with `opencode upgrade`
+(or `/update` inside the TUI), so it is not part of `update.sh`.
 
 ## Keymaps
 

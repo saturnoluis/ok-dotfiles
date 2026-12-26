@@ -43,6 +43,7 @@ export VISUAL=nvim
 # My paths
 # ******************************************
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/.local/kitty.app/bin:$PATH"
 export PATH="/var/lib/flatpak/exports/bin:$PATH"

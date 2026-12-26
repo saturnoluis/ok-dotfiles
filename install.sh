@@ -13,6 +13,7 @@ set -euo pipefail
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 TPM_DIR="$HOME/.tmux/plugins/tpm"
+OPENCODE_BIN="$HOME/.opencode/bin/opencode"
 
 info() { printf '  [ok] %s\n' "$1"; }
 
@@ -65,6 +66,16 @@ if [ ! -d "$TPM_DIR" ]; then
   git clone --depth 1 https://github.com/tmux-plugins/tpm "$TPM_DIR"
 else
   info "TPM already installed at $TPM_DIR"
+fi
+
+# Install opencode with its official installer. Use --no-modify-path so the
+# installer does not edit the tracked ~/.zshrc symlink; PATH is set in zsh/.zshrc.
+if command -v opencode >/dev/null 2>&1 || [ -x "$OPENCODE_BIN" ]; then
+  info "opencode already installed"
+else
+  info "installing opencode into $HOME/.opencode/bin"
+  curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+  info "installed opencode"
 fi
 
 cat <<'EOF'
